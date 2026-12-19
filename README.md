@@ -1,9 +1,10 @@
 # 반응형 포트폴리오 웹사이트
 
-HTML / CSS / JavaScript(바닐라)만으로 만든 반응형 포트폴리오 사이트입니다. GitHub API로 저장소를 불러와 Projects 섹션에 카드로 표시합니다.
+HTML / CSS / JavaScript(바닐라)만으로 만든 반응형 포트폴리오 사이트입니다. 
+GitHub API로 저장소를 불러와 Projects 섹션에 카드로 표시합니다.
 
 ## 🔗 배포 URL
-https://<본인-아이디>.github.io/<저장소-이름>/   ← 배포 후 실제 주소로 교체
+https://jaderoh.github.io/introducing_me1/
 
 ## 📸 스크린샷
 | 데스크톱 (라이트) | 모바일 (다크) |
@@ -27,9 +28,6 @@ portfolio/
 ├── images/
 └── README.md
 ```
-
-## ⚙️ 사용 전 설정
-`js/main.js` 상단의 `GITHUB_USERNAME`을 본인 GitHub 아이디로 변경하세요. 또한 `index.html`의 이름·소개·소셜 링크, `images/profile.svg`(프로필 이미지)를 본인 정보로 교체하세요.
 
 ## ✅ 구현 기능
 - 반응형(모바일 퍼스트, 768px / 1024px 브레이크포인트), 모바일 햄버거 메뉴

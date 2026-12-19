@@ -280,3 +280,23 @@ projectsStatus.addEventListener("click", (event) => {
 });
 
 fetchRepos();
+
+/* =========================================================
+   현재 시각 표시
+   ========================================================= */
+const clockEl = document.querySelector("#clock");
+
+const renderClock = () => {
+  const now = new Date();
+  const date = now.toLocaleDateString("ko-KR", {
+    year: "numeric", month: "long", day: "numeric", weekday: "long",
+  });
+  const time = now.toLocaleTimeString("ko-KR", {
+    hour: "2-digit", minute: "2-digit", second: "2-digit",
+  });
+  clockEl.textContent = `${date} ${time}`;
+  clockEl.setAttribute("datetime", now.toISOString());
+};
+
+renderClock();                  // 처음 한 번 바로 표시
+setInterval(renderClock, 1000); // 이후 1초마다 갱신

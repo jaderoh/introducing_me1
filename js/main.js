@@ -300,3 +300,90 @@ const renderClock = () => {
 
 renderClock();                  // 처음 한 번 바로 표시
 setInterval(renderClock, 1000); // 이후 1초마다 갱신
+
+/* =========================================================
+   눈 쌓임
+   ========================================================= */
+
+const canvas = document.getElementById('snow');
+const ctx = canvas.getContext('2d');
+
+const STEP = 4;          // 바닥을 4px 칸으로 나눔
+const MAX_HEIGHT = 120;  // 최대 적설 높이
+let w, h, flakes, pile;
+
+function newFlake(y = -10) {
+  return {
+    x: Math.random() * w,
+    y,
+    r: Math.random() * 2.5 + 1,       // 크기
+    speed: Math.random() * 1 + 0.5,   // 낙하 속도
+    phase: Math.random() * Math.PI * 2 // 흔들림 시작점
+  };
+}
+
+function resize() {
+  w = canvas.width = window.innerWidth;
+  h = canvas.height = window.innerHeight;
+  pile = new Array(Math.ceil(w / STEP)).fill(0); // 칸별 쌓인 높이
+  flakes = Array.from({ length: 200 }, () => newFlake(Math.random() * h));
+}
+
+// 이웃 칸보다 너무 높으면 옆으로 흘러내림
+function smooth() {
+  for (let i = 0; i < pile.length - 1; i++) {
+    const diff = pile[i] - pile[i + 1];
+    if (Math.abs(diff) > 2) {
+      pile[i] -= diff / 4;
+      pile[i + 1] += diff / 4;
+    }
+  }
+}
+
+function update() {
+  flakes.forEach((f, n) => {
+    f.y += f.speed;
+    f.phase += 0.02;
+    f.x += Math.sin(f.phase) * 0.5;
+    f.x = (f.x + w) % w; // 화면 밖으로 나가면 반대편으로
+
+    const i = Math.floor(f.x / STEP);
+    if (f.y >= h - pile[i]) {           // 쌓인 눈에 닿으면
+      if (pile[i] < MAX_HEIGHT) pile[i] += f.r;
+      flakes[n] = newFlake();           // 위에서 다시 시작
+    }
+  });
+  smooth();
+}
+
+function draw() {
+  ctx.clearRect(0, 0, w, h);
+  ctx.fillStyle = '#fff';
+
+  // 내리는 눈
+  flakes.forEach(f => {
+    ctx.beginPath();
+    ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+    ctx.fill();
+  });
+
+  // 쌓인 눈
+  ctx.beginPath();
+  ctx.moveTo(0, h);
+  pile.forEach((height, i) => ctx.lineTo(i * STEP, h - height));
+  ctx.lineTo(w, h);
+  ctx.closePath();
+  ctx.fill();
+}
+
+function loop() {
+  update();
+  draw();
+  requestAnimationFrame(loop);
+}
+
+window.addEventListener('resize', resize);
+resize();
+
+// 움직임 줄이기를 설정한 사용자에게는 실행하지 않음
+if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) loop();

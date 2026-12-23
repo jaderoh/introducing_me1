@@ -323,10 +323,14 @@ function newFlake(y = -10) {
 }
 
 function resize() {
+  const widthChanged = window.innerWidth !== w;
   w = canvas.width = window.innerWidth;
   h = canvas.height = window.innerHeight;
-  pile = new Array(Math.ceil(w / STEP)).fill(0); // 칸별 쌓인 높이
-  flakes = Array.from({ length: 200 }, () => newFlake(Math.random() * h));
+  // 모바일 주소창 때문에 높이만 바뀔 때는 쌓인 눈을 유지
+  if (widthChanged) {
+    pile = new Array(Math.ceil(w / STEP)).fill(0); // 칸별 쌓인 높이
+    flakes = Array.from({ length: 200 }, () => newFlake(Math.random() * h));
+  }
 }
 
 // 이웃 칸보다 너무 높으면 옆으로 흘러내림
@@ -358,7 +362,7 @@ function update() {
 
 function draw() {
   ctx.clearRect(0, 0, w, h);
-  ctx.fillStyle = '#fff';
+  ctx.fillStyle = getComputedStyle(root).getPropertyValue('--color-snow');
 
   // 내리는 눈
   flakes.forEach(f => {

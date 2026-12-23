@@ -13,6 +13,7 @@
   --color-border: #e3e5ee;
   --color-error: #dc2626;
   --color-success: #16a34a;
+  --color-snow: #b8cbea; /* 밝은 배경에서도 보이는 눈 색 */
   --color-header-bg: transparent;
   --color-header-scrolled: rgba(255, 255, 255, 0.92);
   --shadow-sm: 0 2px 8px rgba(20, 24, 40, 0.08);
@@ -41,6 +42,7 @@
   --color-primary: #818cf8;
   --color-primary-hover: #a5b4fc;
   --color-border: #2c3144;
+  --color-snow: #ffffff;
   --color-header-scrolled: rgba(18, 20, 28, 0.92);
   --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.4);
   --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.55);
@@ -224,6 +226,16 @@ button { font: inherit; cursor: pointer; border: none; background: none; color: 
 .scroll-top { position: fixed; right: 1.2rem; bottom: 1.2rem; width: 48px; height: 48px; border-radius: 50%; background: var(--color-primary); color: #fff; font-size: 1.3rem; box-shadow: var(--shadow-md); opacity: 0; visibility: hidden; transform: translateY(12px); transition: opacity var(--transition), transform var(--transition), visibility var(--transition), background var(--transition); z-index: 90; }
 .scroll-top.show { opacity: 1; visibility: visible; transform: translateY(0); }
 .scroll-top:hover { background: var(--color-primary-hover); }
+
+/* 눈 쌓임 */
+#snow {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none; /* 눈 아래의 버튼·링크가 클릭되게 */
+  z-index: 80;          /* 헤더(100), 맨 위로 버튼(90)보다 아래 */
+}
 
 /* 스크롤 애니메이션 */
 .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }

@@ -11,8 +11,6 @@ https://jaderoh.github.io/introducing_me1/
 |---|---|
 | ![desktop](images/screenshot-desktop.png) | ![mobile](images/screenshot-mobile.png) |
 
-> 배포 후 직접 캡처해서 `images/` 폴더에 위 파일명으로 저장하세요.
-
 ## 🛠 사용 기술
 - HTML5 (시맨틱 태그: header, nav, main, section, article, footer)
 - CSS3 (CSS 변수, Flexbox, Grid, 미디어 쿼리, transition)

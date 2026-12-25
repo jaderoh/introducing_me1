@@ -92,6 +92,12 @@ footer{margin-top:3rem;color:var(--mu);font-size:.85rem;text-align:center}
 
 <section id="c3">
 <h2>3. querySelector와 addEventListener</h2>
+<ul>
+<li><code>querySelector</code>는 HTML 문서에서 CSS 선택자를 사용해 원하는 요소(태그, 클래스, 아이디 등)를 하나 찾아오는 도구에요.</li>
+<li><code>addEventListener</code>는 그렇게 찾은 요소에 '클릭'이나 '마우스 올리기' 같은 사건(이벤트)이 발생했을 때, 어떤 동작을 할지 미리 등록해두는 역할을 합니다.</li>
+<li>아래는 버튼을 찾아 클릭했을 때 알림창을 띄우는 간단한 예시예요.</li>
+</ul>
+
 <p>흐름은 <b>선택 → 연결 → 실행</b> 3단계입니다.</p>
 <pre><code>const hamburger = document.querySelector("#hamburger");   // 1. 선택
 const navMenu = document.querySelector("#nav-menu");
@@ -151,6 +157,7 @@ projectsGrid.innerHTML = repos.map(createCard).join("");</code></pre>
 <tr><td><code>empty</code></td><td>성공했지만 0개</td><td>"표시할 프로젝트가 없습니다"</td></tr>
 </table></div>
 <p><code>fetch</code>는 404, 500에서도 예외를 던지지 않으므로 <code>response.ok</code> 확인이 중요합니다.</p>
+<img src="images/error_01.png" width="700">
 <div class="sum"><b>한 줄 요약</b> <code>fetch</code>와 <code>async/await</code>로 데이터를 기다리고, 상태를 바꿔 가며 각 상태에 맞는 화면을 보여 줍니다.</div>
 </section>
 

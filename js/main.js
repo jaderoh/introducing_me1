@@ -1,7 +1,7 @@
 /* =========================================================
    설정값 (필요에 따라 변경 후 README에 명시)
    ========================================================= */
-const GITHUB_USERNAME = "jaderoh"; // ← 본인의 GitHub 아이디로 바꾸세요
+const GITHUB_USERNAME = "jaderoh"; // 
 const SCROLL_TOP_THRESHOLD = 300;  // 스크롤 탑 버튼 표시 기준(px)
 const NAV_SCROLL_THRESHOLD = 60;   // 네비게이션 배경 변경 기준(px)
 const OBSERVER_THRESHOLD = 0.2;    // Intersection Observer threshold
